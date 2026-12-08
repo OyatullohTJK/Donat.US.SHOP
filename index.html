@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Donat.US.SHOP</title>
+<style>
+:root{--bg:#080d1b;--panel:#121e38;--line:#263c68;--blue:#168ee8;--cyan:#36baff;--muted:#aab8d1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif}
+header{padding:20px 15px;text-align:center;background:#101a32;border-bottom:1px solid var(--line)}
+.logo{font-size:27px;font-weight:800;color:var(--cyan)}header small{display:block;color:var(--muted);margin-top:6px}
+.hero{text-align:center;padding:42px 15px 28px}.hero h1{font-size:29px;margin:0 0 12px}.hero span{color:var(--cyan)}.hero p{color:var(--muted);line-height:1.5}
+main{max-width:760px;margin:auto;padding:15px}.search,input,select{width:100%;padding:14px;border:1px solid #304b79;border-radius:11px;background:var(--panel);color:white;font-size:16px}
+.search{margin:10px 0 22px}h2{text-align:center;margin:24px 0}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.game{padding:20px 12px;text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:15px}
+.emoji{font-size:40px}.game h3{font-size:15px;margin:10px 0}.game p{color:var(--cyan);font-size:13px}
+button{border:0;border-radius:9px;padding:13px;background:var(--blue);color:white;font-weight:bold;font-size:15px;cursor:pointer}
+.game button{width:100%;margin-top:8px}.order{display:none;margin:30px 0;padding:20px 15px;background:#101a32;border:1px solid var(--line);border-radius:16px}
+.order h2{margin-top:0}.order h3{color:var(--cyan);text-align:center}.field{margin:16px 0}.field label{display:block;margin:0 0 8px;color:#c5d3eb;font-size:14px}
+.price,.notice,.result{margin:15px 0;padding:14px;border-radius:10px;background:#172747;color:#c5d3eb;line-height:1.5}
+.result{display:none;overflow-wrap:anywhere}.muted{color:var(--muted);font-size:12px;line-height:1.5}
+.actions{display:grid;gap:9px}.secondary{background:#263c68}
+footer{text-align:center;background:#101a32;color:var(--muted);padding:28px 12px;line-height:1.7;margin-top:30px}
+.empty{text-align:center;color:var(--muted);display:none;padding:20px}
+@media(max-width:350px){.games{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="logo">Donat.US.SHOP</div><small>YOUR GAMING TOP-UP STORE</small></header>
+<section class="hero"><h1>WELCOME TO<br><span>Donat.US.SHOP</span></h1><p>Игровые пополнения и удобное оформление заявок</p></section>
+<main>
+<section id="catalog">
+<input id="search" class="search" placeholder="🔎 Поиск игры..." oninput="searchGames()">
+<h2>🎮 Выбери свою игру</h2>
+<div class="games" id="games">
+<div class="game" data-name="pubg mobile pubg"><div class="emoji">🎯</div><h3>PUBG MOBILE</h3><p>UC</p><button onclick="chooseGame('PUBG MOBILE')">Выбрать</button></div>
+<div class="game" data-name="free fire"><div class="emoji">🔥</div><h3>FREE FIRE</h3><p>DIAMONDS</p><button onclick="chooseGame('FREE FIRE')">Выбрать</button></div>
+<div class="game" data-name="mobile legends mlbb"><div class="emoji">⚔️</div><h3>MOBILE LEGENDS</h3><p>DIAMONDS</p><button onclick="chooseGame('MOBILE LEGENDS')">Выбрать</button></div>
+<div class="game" data-name="genshin impact"><div class="emoji">💎</div><h3>GENSHIN IMPACT</h3><p>GENESIS CRYSTALS</p><button onclick="chooseGame('GENSHIN IMPACT')">Выбрать</button></div>
+</div><div class="empty" id="empty">Игра не найдена.</div>
+</section>
+<section class="order" id="order">
+<h2>Оформление заявки</h2><h3 id="gameName"></h3>
+<div class="field"><label>Пакет</label><select id="package"></select></div>
+<div class="price">Цена: <strong>Уточняется администратором</strong></div>
+<div class="field"><label>Игровой ID</label><input id="playerID" placeholder="Введи игровой ID" autocomplete="off"></div>
+<div class="field" id="serverWrap" style="display:none"><label>Server ID (Mobile Legends)</label><input id="serverID" placeholder="Например, 1234"></div>
+<div class="actions"><button onclick="submitOrder()">Отправить заявку в Telegram</button><button class="secondary" onclick="backToCatalog()">← Назад к играм</button></div>
+<div class="result" id="result"></div>
+<p class="muted">Это заявка, а не оплата. Не вводи пароль от игрового аккаунта. Пополнение выполняется только после проверки заказа администратором и поставщиком.</p>
+</section>
+</main>
+<footer><strong style="color:#36baff">Donat.US.SHOP</strong><br>UC • DIAMONDS • GAMES<br>© 2026 Donat.US.SHOP</footer>
+<script>
+const packages={
+ "PUBG MOBILE":["60 UC","120 UC","180 UC","325 UC","660 UC","1800 UC","3850 UC","8100 UC"],
+ "FREE FIRE":["100 Diamonds","310 Diamonds","520 Diamonds","1060 Diamonds","2180 Diamonds","5600 Diamonds"],
+ "MOBILE LEGENDS":["86 Diamonds","172 Diamonds","257 Diamonds","344 Diamonds","706 Diamonds","1412 Diamonds"],
+ "GENSHIN IMPACT":["60 Crystals","300 + 30 Crystals","980 + 110 Crystals","1980 + 260 Crystals","3280 + 600 Crystals","6480 + 1600 Crystals"]
+};
+let selectedGame="";
+function chooseGame(game){
+ selectedGame=game;document.getElementById("catalog").style.display="none";
+ document.getElementById("order").style.display="block";
+ document.getElementById("gameName").textContent=game;
+ const select=document.getElementById("package");select.innerHTML="";
+ packages[game].forEach(p=>{const o=document.createElement("option");o.value=p;o.textContent=p;select.appendChild(o)});
+ document.getElementById("playerID").value="";
+ document.getElementById("serverID").value="";
+ document.getElementById("serverWrap").style.display=game==="MOBILE LEGENDS"?"block":"none";
+ document.getElementById("result").style.display="none";window.scrollTo(0,0);
+}
+function backToCatalog(){document.getElementById("order").style.display="none";document.getElementById("catalog").style.display="block";window.scrollTo(0,0)}
+function searchGames(){
+ const q=document.getElementById("search").value.toLowerCase();let count=0;
+ document.querySelectorAll(".game").forEach(g=>{const ok=g.dataset.name.includes(q);g.style.display=ok?"block":"none";if(ok)count++});
+ document.getElementById("empty").style.display=count?"none":"block";
+}
+async function submitOrder(){
+ const player_id=document.getElementById("playerID").value.trim();
+ const server_id=document.getElementById("serverID").value.trim();
+ const pack=document.getElementById("package").value;
+ if(!player_id){alert("Введи игровой ID");return}
+ if(selectedGame==="MOBILE LEGENDS"&&!server_id){alert("Введи Server ID");return}
+ const btn=document.querySelector(".actions button");
+ btn.disabled=true;btn.textContent="Отправляем...";
+ try{
+  const response=await fetch("/api/order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({game:selectedGame,package:pack,player_id,server_id})});
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||"Не удалось отправить заявку");
+  document.getElementById("result").textContent="Заявка "+data.order_id+" отправлена администратору. Это не подтверждение оплаты или пополнения.";
+  document.getElementById("result").style.display="block";
+ }catch(e){
+  document.getElementById("result").textContent="Не удалось отправить: "+e.message+". Проверь, что сервер запущен.";
+  document.getElementById("result").style.display="block";
+ }finally{btn.disabled=false;btn.textContent="Отправить заявку в Telegram"}
+}
+</script>
+</body></html>
