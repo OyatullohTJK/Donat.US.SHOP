@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DONAT US SHOP</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#080d1b;
+color:white;
+}
+header{
+background:#111a31;
+padding:30px 15px;
+text-align:center;
+}
+header h1{color:#42d9ff;font-size:30px}
+header p{color:#bac9df}
+.container{
+max-width:950px;
+margin:auto;
+padding:25px 15px;
+}
+h2{text-align:center;margin:30px 0}
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+.card{
+background:#15213b;
+padding:25px;
+border-radius:16px;
+text-align:center;
+border:1px solid #263c60;
+}
+.card h3{color:#42d9ff;font-size:25px}
+.price{font-size:23px;margin:20px}
+button{
+background:#16bce8;
+color:#07101d;
+border:0;
+padding:13px 25px;
+border-radius:9px;
+font-weight:bold;
+font-size:16px;
+cursor:pointer;
+}
+button:hover{background:#70e5ff}
+.form{
+background:#15213b;
+padding:25px;
+border-radius:15px;
+margin-top:30px;
+}
+input{
+width:100%;
+padding:15px;
+margin:10px 0;
+border-radius:8px;
+border:1px solid #405273;
+background:#080d1b;
+color:white;
+font-size:16px;
+}
+footer{
+text-align:center;
+padding:30px;
+color:#9aabc4;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>DONAT US SHOP</h1>
+<p>Твой игровой магазин 🎮</p>
+</header>
+
+<div class="container">
+
+<h2>🔥 PUBG MOBILE UC</h2>
+
+<div class="products">
+
+<div class="card">
+<h3>60 UC</h3>
+<div class="price">11 сомони</div>
+<button onclick="selectUC('60 UC')">Купить</button>
+</div>
+
+<div class="card">
+<h3>120 UC</h3>
+<div class="price">22 сомони</div>
+<button onclick="selectUC('120 UC')">Купить</button>
+</div>
+
+<div class="card">
+<h3>180 UC</h3>
+<div class="price">33 сомони</div>
+<button onclick="selectUC('180 UC')">Купить</button>
+</div>
+
+</div>
+
+<div class="form">
+<h2>🛒 Оформить заказ</h2>
+
+<input id="player" placeholder="Твой PUBG ID">
+
+<input id="phone" placeholder="Твой номер телефона">
+
+<p id="product">Выбран товар: не выбран</p>
+
+<button onclick="sendOrder()">Отправить заказ</button>
+</div>
+
+</div>
+
+<footer>
+© 2026 DONAT US SHOP
+<p>Спасибо за покупку!</p>
+</footer>
+
+<script>
+let selected="";
+
+function selectUC(product){
+selected=product;
+document.getElementById("product").innerText=
+"Выбран товар: "+product;
+document.querySelector(".form").scrollIntoView({
+behavior:"smooth"
+});
+}
+
+function sendOrder(){
+let player=document.getElementById("player").value.trim();
+let phone=document.getElementById("phone").value.trim();
+
+if(!selected){
+alert("Сначала выбери UC!");
+return;
+}
+
+if(!player || !phone){
+alert("Заполни PUBG ID и номер телефона!");
+return;
+}
+
+let message=
+"Здравствуйте! Новый заказ DONAT US SHOP\n"+
+"Товар: "+selected+"\n"+
+"PUBG ID: "+player+"\n"+
+"Телефон: "+phone;
+
+window.open(
+"https://wa.me/992025971616?text="+
+encodeURIComponent(message),
+"_blank"
+);
+}
+</script>
+
+</body>
+</html>
